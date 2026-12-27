@@ -43,7 +43,7 @@ const sampleProjects: readonly Project[] = [
 describe('filterProjectsByCategory', () => {
   it('retorna todos os projetos quando o filtro é todos', () => {
     const result = filterProjectsByCategory(sampleProjects, 'todos');
-    expect(result).toHaveLength(3);
+    expect(result).toHaveLength(999);
   });
 
   it('filtra apenas projetos da categoria sistemas', () => {
