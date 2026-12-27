@@ -1,0 +1,168 @@
+<section aria-labelledby="hero-title">
+  <div class="h-hero">
+    <div class="container h-hero-grid">
+      <div>
+        <h1 id="hero-title">Você não precisa mais fazer isso na mão.</h1>
+        <p class="lead">
+          Copiar pedido, confirmar horário, montar relatório. Eu crio automações que fazem essa
+          parte por você, seja numa loja, num consultório, num escritório ou num time de tecnologia.
+        </p>
+        <div class="h-ctas">
+          <a class="btn btn-primary" routerLink="/contato">Conversar sobre minha rotina</a>
+          <a
+            class="btn btn-secondary"
+            [href]="profile.whatsappUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Chamar no WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <app-hero-scene />
+    </div>
+  </div>
+
+  <div class="h-sec" id="o-que-eu-automatizo">
+    <div class="container">
+      <h2>O que sai da sua lista</h2>
+      <table class="swap">
+        <thead>
+          <tr>
+            <th scope="col">Hoje, você</th>
+            <th scope="col">Depois, sozinho</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Copia cada pedido para a planilha</td>
+            <td><mark>O pedido entra na planilha</mark> e a equipe é avisada.</td>
+          </tr>
+          <tr>
+            <td>Confirma horário cliente por cliente</td>
+            <td><mark>O cliente recebe o lembrete</mark> e a agenda fica em dia.</td>
+          </tr>
+          <tr>
+            <td>Procura a mesma informação para responder cada mensagem</td>
+            <td><mark>As mensagens chegam separadas por assunto</mark>, com um resumo.</td>
+          </tr>
+          <tr>
+            <td>Junta planilhas e e-mails para montar o relatório</td>
+            <td><mark>O resumo chega pronto</mark> para você só conferir.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="h-sec h-how">
+    <div class="container">
+      <h2>Como a gente faz</h2>
+      <ol class="h-steps">
+        <li>
+          <b aria-hidden="true">1</b>
+          <h3>Você me mostra</h3>
+          <p>Qual tarefa toma seu tempo e onde os erros aparecem.</p>
+        </li>
+        <li>
+          <b aria-hidden="true">2</b>
+          <h3>A gente combina</h3>
+          <p>O que roda sozinho e o que você quer revisar antes.</p>
+        </li>
+        <li>
+          <b aria-hidden="true">3</b>
+          <h3>Eu monto e testo</h3>
+          <p>Passo a passo, com você acompanhando.</p>
+        </li>
+        <li>
+          <b aria-hidden="true">4</b>
+          <h3>Entra em uso</h3>
+          <p>E eu ajusto o que aparecer no dia a dia.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="h-sec">
+    <div class="container h-proj">
+      <div>
+        <h2>Um projeto meu que já está em uso</h2>
+        <p>
+          Um time de tecnologia preenchia os mesmos campos várias vezes para colocar cada versão de
+          um sistema no ar. Criei uma ferramenta que reduz esse trabalho, e uma pessoa revisa antes
+          do registro final.
+        </p>
+        <a class="btn btn-primary" routerLink="/projetos/deploy-assistant">Testar a simulação</a>
+      </div>
+      <div
+        class="shot"
+        role="img"
+        aria-label="Tela ilustrativa do Deploy Assistant com dados fictícios"
+      >
+        <aside><b>Deploy Assistant</b><br />Visão geral<br /><b>Publicação</b><br />Ajustes</aside>
+        <div>
+          <h3>loja-exemplo</h3>
+          <div class="track">
+            <span>DEV<small>Concluído</small></span>
+            <span>UAT<small>Concluído</small></span>
+            <span class="now">Registro<small>Para revisar</small></span>
+          </div>
+          <pre>
+Versão gerada: 1.4.0-dev.27
+Publicação concluída em UAT
+Rascunho pronto para revisão</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="h-sec h-me" id="sobre-mim">
+    <div class="container h-me-grid">
+      <div class="h-photo">
+        <img [src]="profile.photoSrc" [alt]="profile.photoAlt" width="340" height="425" />
+      </div>
+      <div>
+        <h2>Oi, eu sou o Thiago.</h2>
+        <p>
+          Desenvolvo software há mais de 8 anos e já vivi de perto a rotina de operações de
+          e-commerce, inclusive em Black Friday. Sei como uma tarefa pequena, repetida todo dia,
+          toma a semana inteira.
+        </p>
+        <p>
+          Hoje junto programação, n8n e inteligência artificial para tirar esse trabalho da frente
+          das pessoas.
+        </p>
+        <p class="rec">
+          <strong>Você é recrutador?</strong> Trabalho com Angular, TypeScript, Node.js, C#/.NET e
+          APIs REST, e faço pós-graduação em Engenharia de IA.
+        </p>
+        <div class="h-links">
+          <a routerLink="/projetos">Ver projetos</a>
+          <a [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a [href]="profile.githubUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="h-end">
+    <div class="container">
+      <div>
+        <h2>Qual tarefa você não aguenta mais repetir?</h2>
+        <p>Me conta em poucas linhas. A conversa é sem compromisso.</p>
+      </div>
+      <div class="h-ctas">
+        <a class="btn btn-primary" routerLink="/contato">Contar minha rotina</a>
+        <a
+          class="btn btn-secondary"
+          [href]="profile.whatsappUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Chamar no WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
