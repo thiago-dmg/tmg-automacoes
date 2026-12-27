@@ -1,0 +1,9 @@
+node -e "
+const fs = require('fs');
+const msg = fs.readFileSync(process.argv[1], 'utf8').trim();
+const pattern = /^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9-]+\))?!?: .+/;
+if (!pattern.test(msg)) {
+  console.error('Erro: a mensagem de commit deve seguir Conventional Commits (ex.: feat: adiciona tela inicial).');
+  process.exit(1);
+}
+" "$1"
