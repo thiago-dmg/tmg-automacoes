@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { ContactProfile, validateContactRequest } from '../../../domain/models/contact.model';
 import { SITE_PROFILE } from '../../../infrastructure/data/site-profile.data';
+import { HttpContactGateway } from '../../../infrastructure/http-contact.gateway';
 
 @Component({
   selector: 'app-contact-page',
@@ -55,6 +56,15 @@ import { SITE_PROFILE } from '../../../infrastructure/data/site-profile.data';
       left: -9999px;
       opacity: 0;
       pointer-events: none;
+    }
+
+    .error-banner {
+      background: var(--err-bg);
+      color: var(--err);
+      border: 1.5px solid var(--err);
+      padding: 14px 16px;
+      font-weight: 700;
+      margin-top: 14px;
     }
 
     @media (max-width: 820px) {
@@ -248,14 +258,24 @@ import { SITE_PROFILE } from '../../../infrastructure/data/site-profile.data';
               >
             </div>
 
-            <button type="submit" class="btn btn-primary" style="width: 100%">
-              Enviar mensagem
+            <button
+              type="submit"
+              class="btn btn-primary"
+              style="width: 100%"
+              [disabled]="submitting()"
+            >
+              {{ submitting() ? 'Enviando...' : 'Enviar mensagem' }}
             </button>
 
             @if (submitted()) {
               <div class="success-banner" role="status">
-                Mensagem validada. O envio real será conectado na etapa de publicação na Cloudflare
-                com proteção Turnstile.
+                Mensagem enviada com sucesso! Em breve retorno o seu contato.
+              </div>
+            }
+
+            @if (submitError()) {
+              <div class="error-banner" role="alert">
+                {{ submitError() }}
               </div>
             }
           </form>
@@ -265,6 +285,8 @@ import { SITE_PROFILE } from '../../../infrastructure/data/site-profile.data';
   `,
 })
 export class ContactPage {
+  private readonly gateway = inject(HttpContactGateway);
+
   readonly profile = SITE_PROFILE;
 
   readonly name = signal('');
@@ -275,7 +297,9 @@ export class ContactPage {
   readonly website = signal('');
 
   readonly emailCopied = signal(false);
+  readonly submitting = signal(false);
   readonly submitted = signal(false);
+  readonly submitError = signal<string | null>(null);
   readonly errors = signal({
     name: false,
     email: false,
@@ -293,21 +317,45 @@ export class ContactPage {
     }
   }
 
-  submit(): void {
+  async submit(): Promise<void> {
+    this.submitted.set(false);
+    this.submitError.set(null);
+
     if (this.website().trim().length > 0) {
+      this.submitted.set(true);
       return;
     }
 
-    const result = validateContactRequest({
+    const payload = {
       name: this.name(),
       email: this.email(),
       profile: this.contactProfile(),
       message: this.message(),
       lgpdAccepted: this.lgpdAccepted(),
       website: this.website(),
-    });
+    };
 
-    this.errors.set(result.errors);
-    this.submitted.set(result.valid);
+    const validation = validateContactRequest(payload);
+    this.errors.set(validation.errors);
+    if (!validation.valid) {
+      return;
+    }
+
+    this.submitting.set(true);
+    const result = await this.gateway.send(payload);
+    this.submitting.set(false);
+
+    if (!result.ok) {
+      this.submitError.set(
+        result.error ?? 'Não foi possível enviar sua mensagem agora. Tente novamente.',
+      );
+      return;
+    }
+
+    this.submitted.set(true);
+    this.name.set('');
+    this.email.set('');
+    this.message.set('');
+    this.lgpdAccepted.set(false);
   }
 }
