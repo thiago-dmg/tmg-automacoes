@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tmg-automacoes",
+  "compatibility_date": "2026-12-28",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./dist/tmg-automacoes/browser",
+    "not_found_handling": "single-page-application"
+  }
+}
