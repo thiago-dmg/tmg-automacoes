@@ -116,7 +116,7 @@ interface FilterOption {
             }
           </div>
 
-          <div class="grid-3">
+          <div class="grid-2">
             @for (project of facade.filteredProjects(); track project.slug) {
               <article class="project-item">
                 <div class="project-meta">
@@ -145,9 +145,9 @@ export class ProjectsPage {
   protected readonly facade = inject(ProjectsFacade);
 
   protected readonly filters: readonly FilterOption[] = [
-    { value: 'todos', label: 'Todos (3)' },
-    { value: 'sistemas', label: 'Times de tecnologia' },
-    { value: 'loja', label: 'Lojas virtuais' },
-    { value: 'relatorios', label: 'Relatórios e IA' },
+    { value: 'todos', label: 'Todos (4)' },
+    { value: 'atendimento-ia', label: 'IA e atendimento (2)' },
+    { value: 'operacoes', label: 'Operações e vendas (2)' },
+    { value: 'sistemas', label: 'Times de tecnologia (1)' },
   ];
 }

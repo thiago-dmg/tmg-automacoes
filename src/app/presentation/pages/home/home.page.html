@@ -84,39 +84,6 @@
     </div>
   </div>
 
-  <div class="h-sec">
-    <div class="container h-proj">
-      <div>
-        <h2>Um projeto meu que já está em uso</h2>
-        <p>
-          Um time de tecnologia preenchia os mesmos campos várias vezes para colocar cada versão de
-          um sistema no ar. Criei uma ferramenta que reduz esse trabalho, e uma pessoa revisa antes
-          do registro final.
-        </p>
-        <a class="btn btn-primary" routerLink="/projetos/deploy-assistant">Testar a simulação</a>
-      </div>
-      <div
-        class="shot"
-        role="img"
-        aria-label="Tela ilustrativa do Deploy Assistant com dados fictícios"
-      >
-        <aside><b>Deploy Assistant</b><br />Visão geral<br /><b>Publicação</b><br />Ajustes</aside>
-        <div>
-          <h3>loja-exemplo</h3>
-          <div class="track">
-            <span>DEV<small>Concluído</small></span>
-            <span>UAT<small>Concluído</small></span>
-            <span class="now">Registro<small>Para revisar</small></span>
-          </div>
-          <pre>
-Versão gerada: 1.4.0-dev.27
-Publicação concluída em UAT
-Rascunho pronto para revisão</pre>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <div class="h-sec h-me" id="sobre-mim">
     <div class="container h-me-grid">
       <div class="h-photo">
@@ -138,6 +105,7 @@ Rascunho pronto para revisão</pre>
           APIs REST, e faço pós-graduação em Engenharia de IA.
         </p>
         <div class="h-links">
+          <a routerLink="/projetos/deploy-assistant">Ver um projeto técnico em uso</a>
           <a routerLink="/projetos">Ver projetos</a>
           <a [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a [href]="profile.githubUrl" target="_blank" rel="noopener noreferrer">GitHub</a>

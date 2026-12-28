@@ -10,7 +10,7 @@ describe('HomePage', () => {
     }).compileComponents();
   });
 
-  it('renderiza o título principal, a cena com 3 radios e a foto trocável', () => {
+  it('renderiza o título principal, a cena com 3 radios, a foto trocável e o link para recrutadores', () => {
     const fixture = TestBed.createComponent(HomePage);
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
@@ -22,5 +22,7 @@ describe('HomePage', () => {
     expect(el.querySelector<HTMLImageElement>('.h-photo img')?.getAttribute('src')).toBe(
       'images/thiago.svg',
     );
+    expect(el.textContent).not.toContain('Um projeto meu que já está em uso');
+    expect(el.textContent).toContain('Ver um projeto técnico em uso');
   });
 });
