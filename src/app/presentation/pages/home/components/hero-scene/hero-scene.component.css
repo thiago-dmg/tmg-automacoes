@@ -8,7 +8,8 @@
 
 .scene-pick {
   display: flex;
-  gap: 22px;
+  flex-wrap: wrap;
+  gap: 16px 22px;
   margin-bottom: 18px;
   font-weight: 700;
   font-size: 16px;
@@ -426,5 +427,22 @@
 
   .week .slot span {
     font-size: 11px;
+  }
+}
+
+@media (max-width: 400px) {
+  .chat {
+    width: 88%;
+    font-size: 14px;
+  }
+
+  .ping {
+    width: 94%;
+    font-size: 13px;
+  }
+
+  .report {
+    grid-template-columns: 1fr;
+    height: auto;
   }
 }

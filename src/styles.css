@@ -97,6 +97,7 @@ textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-height: 44px;
   padding: 13px 22px;
   border-radius: 8px;
   font-weight: 700;
