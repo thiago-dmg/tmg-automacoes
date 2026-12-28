@@ -8,11 +8,13 @@ export interface ContactResponse {
   readonly error?: string;
 }
 
+const CONTACT_WEBHOOK_URL = 'https://tmgautomations.app.n8n.cloud/webhook/tmg-contato';
+
 @Injectable({ providedIn: 'root' })
 export class ContactService {
   private readonly http = inject(HttpClient);
 
   send(payload: ContactRequest): Observable<ContactResponse> {
-    return this.http.post<ContactResponse>('/api/contact', payload);
+    return this.http.post<ContactResponse>(CONTACT_WEBHOOK_URL, payload);
   }
 }
