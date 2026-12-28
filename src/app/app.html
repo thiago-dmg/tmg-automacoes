@@ -1,0 +1,11 @@
+<a href="#conteudo" class="skip-link" (click)="focusMainContent($event)">
+  Pular para o conteúdo principal
+</a>
+
+<app-site-header [isHome]="routeState().isHome" [activeNav]="routeState().activeNav" />
+
+<main #mainContent id="conteudo" tabindex="-1">
+  <router-outlet />
+</main>
+
+<app-site-footer />

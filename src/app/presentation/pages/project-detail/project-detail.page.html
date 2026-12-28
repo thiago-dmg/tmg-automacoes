@@ -1,0 +1,287 @@
+<section aria-labelledby="detalhe-title">
+  <div class="section-sm section-first">
+    <div class="container">
+      <p style="margin: 0 0 12px">
+        <a routerLink="/projetos" class="inline-link">Voltar para Projetos</a>
+      </p>
+      <h1 id="detalhe-title" class="section-title">
+        Publicação de sistemas com menos trabalho manual
+      </h1>
+      <p class="detail-meta">Deploy Assistant · Projeto real</p>
+    </div>
+  </div>
+
+  <div class="section-sm">
+    <div class="container">
+      <h2 class="sub-heading">Em palavras simples</h2>
+      <p class="plain-lead">
+        Quando um time termina uma novidade em um sistema, alguém precisa testá-la, colocá-la nos
+        ambientes certos e registrar a mudança. Essa ferramenta reduz esse trabalho manual, e uma
+        pessoa revisa o registro antes do envio.
+      </p>
+
+      <div class="glossary-grid" aria-label="Explicação dos termos usados na simulação">
+        <div class="glossary-item">
+          <strong>DEV</strong> — ambiente de desenvolvimento, onde a equipe testa primeiro.
+        </div>
+        <div class="glossary-item">
+          <strong>UAT</strong> — ambiente de testes antes da produção (versão final para clientes).
+        </div>
+        <div class="glossary-item">
+          <strong>Branch</strong> — versão de trabalho do código com a alteração pronta.
+        </div>
+        <div class="glossary-item">
+          <strong>GMUD</strong> — registro formal de uma mudança feita no sistema.
+        </div>
+      </div>
+
+      <div class="grid-3 summary-blocks">
+        <article class="plain-block">
+          <h3>Problema</h3>
+          <p>
+            Cada publicação exigia preencher vários campos manualmente primeiro em DEV, depois
+            repetir tudo em UAT e ainda abrir a GMUD na mão.
+          </p>
+        </article>
+        <article class="plain-block">
+          <h3>Solução</h3>
+          <p>
+            A pessoa informa apenas a branch e o fluxo desejado. A ferramenta executa as etapas e
+            prepara o rascunho da GMUD com IA para revisão humana.
+          </p>
+        </article>
+        <article class="plain-block">
+          <h3>Resultado</h3>
+          <p>Ganho prático de tempo e produtividade no dia a dia, com menos trabalho repetitivo.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <h2 class="section-title">Simulação interativa</h2>
+      <p class="section-intro">
+        Teste abaixo com dados fictícios. Você pode escolher o fluxo completo ou apenas um ambiente.
+      </p>
+
+      <div class="sim-wrapper">
+        <div class="sim-header">
+          <strong>Deploy Assistant — Simulação da interface web</strong>
+          <button type="button" class="btn btn-secondary btn-sm" (click)="resetSimulation()">
+            Reiniciar
+          </button>
+        </div>
+        <div class="sim-notice">
+          <strong>Aviso:</strong> Todos os nomes, versões e números abaixo são fictícios, criados
+          apenas para demonstração.
+        </div>
+
+        <div class="sim-body">
+          <div class="sim-steps" aria-label="Etapas da simulação">
+            @for (step of steps(); track step.title) {
+              <div
+                class="sim-step"
+                [class.active]="step.status === 'active'"
+                [class.done]="step.status === 'done'"
+                [class.na]="step.status === 'na'"
+              >
+                {{ step.title }}
+                <small>{{ step.label }}</small>
+              </div>
+            }
+          </div>
+
+          <div class="sim-grid">
+            <div>
+              <div class="field">
+                <label for="simProject">Projeto</label>
+                <select id="simProject" [ngModel]="project()" (ngModelChange)="project.set($event)">
+                  <option value="loja-exemplo">loja-exemplo</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="simBranch">Branch (versão de trabalho do código)</label>
+                <input
+                  id="simBranch"
+                  type="text"
+                  [ngModel]="branch()"
+                  (ngModelChange)="branch.set($event)"
+                />
+              </div>
+
+              <div class="field">
+                <label for="simFlow">Fluxo</label>
+                <select id="simFlow" [ngModel]="flow()" (ngModelChange)="flow.set($event)">
+                  <option value="dev-uat">DEV para UAT</option>
+                  <option value="dev">Somente DEV</option>
+                  <option value="uat">Somente UAT</option>
+                </select>
+              </div>
+
+              <button
+                type="button"
+                class="btn btn-primary full-btn"
+                [disabled]="running()"
+                (click)="startSimulation()"
+              >
+                @if (running()) {
+                  Executando...
+                } @else if (completed()) {
+                  Publicação concluída
+                } @else {
+                  Iniciar publicação simulada
+                }
+              </button>
+
+              @if (gmudVisible()) {
+                <div class="gmud-box">
+                  <h3 class="gmud-title">4. Preparar GMUD (com revisão humana)</h3>
+                  <div class="grid-2 gmud-inputs">
+                    <div class="field">
+                      <label for="simUs">Tarefa (US)</label>
+                      <input
+                        id="simUs"
+                        type="text"
+                        [ngModel]="userStory()"
+                        (ngModelChange)="userStory.set($event)"
+                      />
+                    </div>
+                    <div class="field">
+                      <label for="simPr">Alteração (PR)</label>
+                      <input
+                        id="simPr"
+                        type="text"
+                        [ngModel]="pullRequest()"
+                        (ngModelChange)="pullRequest.set($event)"
+                      />
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn btn-secondary btn-sm full-btn"
+                    style="margin-bottom: 12px"
+                    (click)="generateGmudDraft()"
+                  >
+                    Gerar rascunho com IA
+                  </button>
+
+                  @if (gmudReviewVisible()) {
+                    <div>
+                      <div class="field">
+                        <label for="gmudTitle">Título (você pode editar)</label>
+                        <input
+                          id="gmudTitle"
+                          type="text"
+                          [ngModel]="gmudTitle()"
+                          (ngModelChange)="gmudTitle.set($event)"
+                        />
+                      </div>
+                      <div class="field">
+                        <label for="gmudContext">Contexto e mudança (você pode editar)</label>
+                        <textarea
+                          id="gmudContext"
+                          [ngModel]="gmudContext()"
+                          (ngModelChange)="gmudContext.set($event)"
+                        ></textarea>
+                      </div>
+                      <button
+                        type="button"
+                        class="btn btn-primary full-btn"
+                        (click)="confirmGmud()"
+                      >
+                        Confirmar revisão e criar GMUD
+                      </button>
+                    </div>
+                  }
+
+                  @if (gmudCreated()) {
+                    <div class="success-banner" role="status">
+                      GMUD nº 9999 criada (simulação com dados fictícios).
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+
+            <div>
+              <div class="log-head">
+                <strong>Acompanhamento ao vivo</strong>
+                @if (versionGenerated()) {
+                  <span class="status-real version-pill">Versão: 1.4.0-dev.27</span>
+                }
+              </div>
+              <div class="log-box" aria-live="polite">
+                @for (line of logs(); track $index) {
+                  <p
+                    class="log-line"
+                    [class.log-ok]="line.tone === 'ok'"
+                    [class.log-info]="line.tone === 'info'"
+                    [class.log-muted]="line.tone === 'muted'"
+                  >
+                    {{ line.text }}
+                  </p>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-sm">
+    <div class="container">
+      <details class="tech-details">
+        <summary>
+          <span>Detalhes técnicos (para recrutadores e times de tecnologia)</span>
+          <span class="tech-toggle-hint">Ver arquitetura</span>
+        </summary>
+        <p class="tech-intro">
+          Aplicação executada localmente em Docker, com interface web principal em Angular e
+          servidor local em Node.js com TypeScript, também utilizável pelo terminal (CLI).
+        </p>
+        <div class="tech-grid">
+          <div class="tech-item">
+            <strong>Frontend</strong>
+            <span>Angular 22, TypeScript e RxJS</span>
+          </div>
+          <div class="tech-item">
+            <strong>Backend local e tempo real</strong>
+            <span
+              >Node.js 24 e TypeScript (servidor HTTP nativo, sem framework) + Server-Sent Events
+              (SSE)</span
+            >
+          </div>
+          <div class="tech-item">
+            <strong>Jenkins e Azure DevOps</strong>
+            <span
+              >API REST do Jenkins (disparo, etapas e confirmações) + API REST do Azure DevOps
+              somente leitura (US e PRs)</span
+            >
+          </div>
+          <div class="tech-item">
+            <strong>GLPI</strong>
+            <span
+              >Automação de navegador com Playwright, com login e MFA feitos pela própria
+              pessoa</span
+            >
+          </div>
+          <div class="tech-item">
+            <strong>IA e MCP</strong>
+            <span
+              >Gemini via Vertex AI (Google Cloud) para redigir textos da GMUD com revisão humana +
+              servidor MCP interno com 4 ferramentas restritas para recuperar campo do GLPI que
+              falhou</span
+            >
+          </div>
+          <div class="tech-item">
+            <strong>Infraestrutura e testes</strong>
+            <span>Docker, Docker Compose, Node Test Runner (backend) e Vitest (frontend)</span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
