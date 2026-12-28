@@ -5,6 +5,16 @@
   "observability": {
     "enabled": true
   },
+  "routes": [
+    {
+      "pattern": "tmgautomacoes.com.br",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.tmgautomacoes.com.br",
+      "custom_domain": true
+    }
+  ],
   "assets": {
     "directory": "./dist/tmg-automacoes/browser",
     "not_found_handling": "single-page-application"
