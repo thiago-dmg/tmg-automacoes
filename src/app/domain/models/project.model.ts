@@ -1,4 +1,4 @@
-export type ProjectCategory = 'sistemas' | 'loja' | 'relatorios';
+export type ProjectCategory = 'atendimento-ia' | 'operacoes' | 'sistemas';
 
 export type ProjectStatus = 'real' | 'em-construcao';
 

@@ -1,0 +1,147 @@
+<fieldset class="scene">
+  <legend class="sr-only">Escolha um exemplo de automação</legend>
+  <input class="sr-only" type="radio" name="sc" id="sc-a" checked />
+  <input class="sr-only" type="radio" name="sc" id="sc-b" />
+  <input class="sr-only" type="radio" name="sc" id="sc-c" />
+  <div class="scene-pick">
+    <label for="sc-a">Pedidos</label>
+    <label for="sc-b">Agenda</label>
+    <label for="sc-c">Relatórios</label>
+  </div>
+
+  <div class="stage stage-a">
+    <p class="sr-only">
+      Uma cliente faz um pedido por mensagem, a planilha ganha uma linha nova sozinha e você recebe
+      um aviso.
+    </p>
+    <div aria-hidden="true">
+      <div class="chat">
+        <b>Marina</b>Oi! Quero 2 canecas azuis, dá pra entregar sexta?<small>14:32</small>
+      </div>
+      <div class="file">
+        <div class="file-bar"><i></i>Pedidos da semana</div>
+        <table class="sheet">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Cliente</th>
+              <th>Pedido</th>
+              <th class="opt">Entrega</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Paulo</td>
+              <td>1 quadro</td>
+              <td class="opt">quarta</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Renata</td>
+              <td>3 canecas</td>
+              <td class="opt">quinta</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Lúcia</td>
+              <td>1 almofada</td>
+              <td class="opt">quinta</td>
+            </tr>
+            <tr class="new">
+              <td>4</td>
+              <td><span style="animation-delay: 1s">Marina</span></td>
+              <td><span style="animation-delay: 1.35s">2 canecas</span></td>
+              <td class="opt"><span style="animation-delay: 1.7s">sexta</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ping">
+        <app-tmg-logo bgColor="#1D3A61" />
+        <div><b>Pedido novo da Marina</b>Já está na planilha.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage stage-b">
+    <p class="sr-only">
+      Um cliente pede um horário por mensagem, a agenda é preenchida sozinha e ele recebe um
+      lembrete.
+    </p>
+    <div aria-hidden="true">
+      <div class="chat">
+        <b>Rafael</b>Boa tarde! Consegue me atender quinta às 15h?<small>16:05</small>
+      </div>
+      <div class="file">
+        <div class="file-bar"><i></i>Agenda da semana</div>
+        <div class="week">
+          <b></b><b>Seg</b><b>Ter</b><b>Qua</b><b>Qui</b><b>Sex</b> <small>13h</small>
+          <div class="busy"></div>
+          <div></div>
+          <div class="busy"></div>
+          <div></div>
+          <div class="busy"></div>
+          <small>14h</small>
+          <div></div>
+          <div class="busy"></div>
+          <div></div>
+          <div class="busy"></div>
+          <div></div>
+          <small>15h</small>
+          <div class="busy"></div>
+          <div></div>
+          <div></div>
+          <div class="slot"><span>Rafael</span></div>
+          <div></div>
+          <small>16h</small>
+          <div></div>
+          <div class="busy"></div>
+          <div class="busy"></div>
+          <div></div>
+          <div></div>
+        </div>
+      </div>
+      <div class="ping">
+        <app-tmg-logo bgColor="#1D3A61" />
+        <div><b>Lembrete enviado ao Rafael</b>Quinta, às 15h.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage stage-c">
+    <p class="sr-only">
+      Os dados de três arquivos são reunidos sozinhos em um resumo, que é enviado para a equipe.
+    </p>
+    <div aria-hidden="true">
+      <div class="files"><span>Atendimentos</span><span>Planilha</span><span>E-mails</span></div>
+      <div class="file">
+        <div class="file-bar"><i></i>Resumo da semana</div>
+        <div class="report">
+          <div>
+            <div class="bars">
+              <i style="height: 48%; animation-delay: 0.8s"></i>
+              <i style="height: 66%; animation-delay: 0.95s"></i>
+              <i style="height: 40%; animation-delay: 1.1s"></i>
+              <i class="top" style="height: 92%; animation-delay: 1.25s"></i>
+              <i style="height: 71%; animation-delay: 1.4s"></i>
+            </div>
+            <div class="days">
+              <span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span>
+            </div>
+          </div>
+          <ul>
+            <li><b>64</b>atendimentos</li>
+            <li><b>Quinta</b>dia mais cheio</li>
+            <li><b>3</b>sem resposta</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ping">
+        <app-tmg-logo bgColor="#1D3A61" />
+        <div><b>Resumo da semana pronto</b>Enviado para a equipe.</div>
+      </div>
+    </div>
+  </div>
+  <p class="stage-note">Exemplo ilustrativo com dados fictícios.</p>
+</fieldset>

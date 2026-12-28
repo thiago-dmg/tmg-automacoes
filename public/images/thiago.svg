@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 425" fill="none">
+  <rect width="340" height="425" fill="#FFD84D" />
+  <text x="18" y="34" fill="#0B1F3A" font-family="system-ui, sans-serif" font-size="16" font-weight="700">[FOTO DO THIAGO]</text>
+  <g transform="translate(38, 160)">
+    <circle cx="132" cy="95" r="53" fill="#0B1F3A" />
+    <path d="M26 265c0-66 45-103 106-103s106 37 106 103z" fill="#0B1F3A" />
+  </g>
+</svg>

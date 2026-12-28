@@ -1,23 +1,31 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { App } from './app';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
+      providers: [provideRouter([])],
     }).compileComponents();
   });
 
-  it('should create the app', () => {
+  it('cria o shell da aplicação com cabeçalho, conteúdo principal e rodapé', () => {
     const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    expect(compiled.querySelector('header.site-header')).toBeTruthy();
+    expect(compiled.querySelector('main#conteudo[tabindex="-1"]')).toBeTruthy();
+    expect(compiled.querySelector('footer.site-footer')).toBeTruthy();
   });
 
-  it('should render title', async () => {
+  it('mantém o link de pular para o conteúdo principal acessível', () => {
     const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
+    fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, tmg-automacoes');
+    const skipLink = compiled.querySelector<HTMLAnchorElement>('a.skip-link');
+
+    expect(skipLink?.textContent?.trim()).toBe('Pular para o conteúdo principal');
   });
 });
