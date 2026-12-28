@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
-import { filter, map, startWith } from 'rxjs';
+import { ActivatedRoute, NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { filter, map, startWith, tap } from 'rxjs';
+import { PageSeoMetadata, SeoService } from './application/seo.service';
 import { SiteFooterComponent } from './presentation/layout/site-footer/site-footer.component';
 import { SiteHeaderComponent } from './presentation/layout/site-header/site-header.component';
 
@@ -19,13 +20,16 @@ interface RouteVisualState {
 })
 export class App {
   private readonly router = inject(Router);
+  private readonly activatedRoute = inject(ActivatedRoute);
+  private readonly seo = inject(SeoService);
   private readonly mainRef = viewChild<ElementRef<HTMLElement>>('mainContent');
 
   readonly routeState = toSignal(
     this.router.events.pipe(
       filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+      startWith(null),
+      tap(() => this.syncSeoMetadata()),
       map(() => this.resolveVisualState(this.router.url)),
-      startWith(this.resolveVisualState(this.router.url)),
     ),
     { initialValue: { isHome: true, activeNav: 'inicio' } },
   );
@@ -33,6 +37,17 @@ export class App {
   focusMainContent(event: Event): void {
     event.preventDefault();
     this.mainRef()?.nativeElement.focus();
+  }
+
+  private syncSeoMetadata(): void {
+    let route = this.activatedRoute;
+    while (route.firstChild) {
+      route = route.firstChild;
+    }
+    const seo = route.snapshot.data['seo'] as PageSeoMetadata | undefined;
+    if (seo) {
+      this.seo.update(seo);
+    }
   }
 
   private resolveVisualState(url: string): RouteVisualState {

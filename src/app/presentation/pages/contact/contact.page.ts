@@ -170,10 +170,12 @@ import { SITE_PROFILE } from '../../../infrastructure/data/site-profile.data';
                 autocomplete="name"
                 placeholder="Ex.: Ana Silva"
                 required
+                [attr.aria-invalid]="errors().name ? 'true' : null"
+                aria-describedby="err-name"
                 [ngModel]="name()"
                 (ngModelChange)="name.set($event)"
               />
-              <span class="error-msg">Informe seu nome.</span>
+              <span id="err-name" class="error-msg">Informe seu nome.</span>
             </div>
 
             <div class="field" [class.invalid]="errors().email">
@@ -185,10 +187,12 @@ import { SITE_PROFILE } from '../../../infrastructure/data/site-profile.data';
                 autocomplete="email"
                 placeholder="voce@empresa.com.br"
                 required
+                [attr.aria-invalid]="errors().email ? 'true' : null"
+                aria-describedby="err-email"
                 [ngModel]="email()"
                 (ngModelChange)="email.set($event)"
               />
-              <span class="error-msg">Informe um e-mail válido.</span>
+              <span id="err-email" class="error-msg">Informe um e-mail válido.</span>
             </div>
 
             <div class="field">
@@ -212,10 +216,14 @@ import { SITE_PROFILE } from '../../../infrastructure/data/site-profile.data';
                 name="message"
                 placeholder="Conte brevemente a rotina que toma tempo ou o assunto da conversa."
                 required
+                [attr.aria-invalid]="errors().message ? 'true' : null"
+                aria-describedby="err-msg"
                 [ngModel]="message()"
                 (ngModelChange)="message.set($event)"
               ></textarea>
-              <span class="error-msg">Escreva uma mensagem com pelo menos 10 caracteres.</span>
+              <span id="err-msg" class="error-msg"
+                >Escreva uma mensagem com pelo menos 10 caracteres.</span
+              >
             </div>
 
             <div class="field" [class.invalid]="errors().lgpdAccepted" style="margin-bottom: 14px">
@@ -225,6 +233,8 @@ import { SITE_PROFILE } from '../../../infrastructure/data/site-profile.data';
                   name="lgpd"
                   type="checkbox"
                   required
+                  [attr.aria-invalid]="errors().lgpdAccepted ? 'true' : null"
+                  aria-describedby="err-lgpd"
                   [ngModel]="lgpdAccepted()"
                   (ngModelChange)="lgpdAccepted.set($event)"
                 />
@@ -233,7 +243,9 @@ import { SITE_PROFILE } from '../../../infrastructure/data/site-profile.data';
                   a <a routerLink="/privacidade" class="inline-link">Política de Privacidade</a>. *
                 </span>
               </label>
-              <span class="error-msg">É preciso concordar para enviar a mensagem.</span>
+              <span id="err-lgpd" class="error-msg"
+                >É preciso concordar para enviar a mensagem.</span
+              >
             </div>
 
             <button type="submit" class="btn btn-primary" style="width: 100%">

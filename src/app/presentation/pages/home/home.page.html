@@ -87,7 +87,14 @@
   <div class="h-sec h-me" id="sobre-mim">
     <div class="container h-me-grid">
       <div class="h-photo">
-        <img [src]="profile.photoSrc" [alt]="profile.photoAlt" width="340" height="425" />
+        <img
+          [src]="profile.photoSrc"
+          [alt]="profile.photoAlt"
+          width="340"
+          height="425"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
       <div>
         <h2>Oi, eu sou o Thiago.</h2>

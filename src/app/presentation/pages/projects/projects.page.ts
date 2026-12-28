@@ -21,6 +21,7 @@ interface FilterOption {
     }
 
     .filter-btn {
+      min-height: 44px;
       padding: 9px 16px;
       border-radius: 4px;
       border: 1.5px solid var(--navy);
@@ -115,6 +116,10 @@ interface FilterOption {
               </button>
             }
           </div>
+
+          <p class="sr-only" aria-live="polite">
+            Exibindo {{ facade.filteredProjects().length }} projetos.
+          </p>
 
           <div class="grid-2">
             @for (project of facade.filteredProjects(); track project.slug) {
