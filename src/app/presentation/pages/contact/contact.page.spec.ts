@@ -1,17 +1,18 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { HttpContactGateway } from '../../../infrastructure/http-contact.gateway';
+import { of, throwError } from 'rxjs';
+import { ContactService } from '../../../infrastructure/contact.service';
 import { ContactPage } from './contact.page';
 
 describe('ContactPage', () => {
-  it('envia dados válidos pelo gateway e exibe mensagem de sucesso', async () => {
-    const mockGateway = {
-      send: vi.fn().mockResolvedValue({ ok: true }),
+  it('envia dados válidos via RxJS ContactService e limpa o formulário', async () => {
+    const mockService = {
+      send: vi.fn().mockReturnValue(of({ ok: true })),
     };
 
     await TestBed.configureTestingModule({
       imports: [ContactPage],
-      providers: [provideRouter([]), { provide: HttpContactGateway, useValue: mockGateway }],
+      providers: [provideRouter([]), { provide: ContactService, useValue: mockService }],
     }).compileComponents();
 
     const fixture = TestBed.createComponent(ContactPage);
@@ -22,22 +23,22 @@ describe('ContactPage', () => {
     component.message.set('Quero automatizar os pedidos da minha loja.');
     component.lgpdAccepted.set(true);
 
-    await component.submit();
+    component.submit();
     fixture.detectChanges();
 
-    expect(mockGateway.send).toHaveBeenCalledTimes(1);
+    expect(mockService.send).toHaveBeenCalledTimes(1);
     expect(component.submitted()).toBe(true);
     expect(component.name()).toBe('');
   });
 
-  it('exibe erro amigável quando o gateway falha', async () => {
-    const mockGateway = {
-      send: vi.fn().mockResolvedValue({ ok: false, error: 'Erro temporário no envio.' }),
+  it('exibe erro amigável quando o Observable retorna erro', async () => {
+    const mockService = {
+      send: vi.fn().mockReturnValue(throwError(() => new Error('Network error'))),
     };
 
     await TestBed.configureTestingModule({
       imports: [ContactPage],
-      providers: [provideRouter([]), { provide: HttpContactGateway, useValue: mockGateway }],
+      providers: [provideRouter([]), { provide: ContactService, useValue: mockService }],
     }).compileComponents();
 
     const fixture = TestBed.createComponent(ContactPage);
@@ -48,10 +49,10 @@ describe('ContactPage', () => {
     component.message.set('Quero automatizar os pedidos da minha loja.');
     component.lgpdAccepted.set(true);
 
-    await component.submit();
+    component.submit();
     fixture.detectChanges();
 
     expect(component.submitted()).toBe(false);
-    expect(component.submitError()).toBe('Erro temporário no envio.');
+    expect(component.submitError()).toContain('Não foi possível enviar agora');
   });
 });
