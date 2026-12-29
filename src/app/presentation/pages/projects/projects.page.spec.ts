@@ -1,29 +1,44 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { vi } from 'vitest';
+import { DemoChatService } from '../../../application/demo-chat.service';
 import { ProjectsPage } from './projects.page';
 
 describe('ProjectsPage', () => {
+  let demoChat: DemoChatService;
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ProjectsPage],
       providers: [provideRouter([])],
     }).compileComponents();
+
+    demoChat = TestBed.inject(DemoChatService);
   });
 
-  it('exibe os 4 projetos na ordem esperada e filtra ao clicar em Times de tecnologia', () => {
+  it('exibe os 4 projetos na ordem esperada, com a Tina No ar e botão que abre o chat', () => {
+    const openSpy = vi.spyOn(demoChat, 'open');
     const fixture = TestBed.createComponent(ProjectsPage);
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
 
-    const titles = Array.from(el.querySelectorAll('article.project-item h3')).map((h) =>
-      h.textContent?.trim(),
-    );
+    const cards = Array.from(el.querySelectorAll<HTMLElement>('article.project-item'));
+    const titles = cards.map((card) => card.querySelector('h3')?.textContent?.trim());
     expect(titles).toEqual([
-      'Chatbot de atendimento com IA',
+      'Tina, assistente virtual para lojas',
       'Pedido que vira planilha e aviso',
       'Painel de vendas com resumo por IA',
       'Deploy Assistant',
     ]);
+
+    const tinaCard = cards[0];
+    expect(tinaCard.querySelector('.status-real')?.textContent?.trim()).toBe('No ar');
+    expect(tinaCard.textContent).toContain('Demonstração. Não digite dados reais.');
+
+    const openChatBtn = tinaCard.querySelector<HTMLButtonElement>('button.btn-primary');
+    expect(openChatBtn?.textContent?.trim()).toBe('Conversar com a Tina');
+    openChatBtn?.click();
+    expect(openSpy).toHaveBeenCalledTimes(1);
 
     const buttons = Array.from(el.querySelectorAll<HTMLButtonElement>('button.filter-btn'));
     const techBtn = buttons.find((b) => b.textContent?.includes('Times de tecnologia'));

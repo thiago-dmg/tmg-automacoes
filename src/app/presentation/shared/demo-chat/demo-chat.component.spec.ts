@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { vi } from 'vitest';
 import { environment } from '../../../../environments/environment';
+import { DemoChatService } from '../../../application/demo-chat.service';
 import { DemoChatComponent } from './demo-chat.component';
 
 const { createChatMock, unmountMock } = vi.hoisted(() => {
@@ -98,6 +99,35 @@ describe('DemoChatComponent', () => {
     expect(bubbleListener).not.toHaveBeenCalled();
 
     window.removeEventListener('error', bubbleListener);
+    fixture.destroy();
+  });
+
+  it('abre o chat flutuante quando DemoChatService.open() é chamado', async () => {
+    const demoChat = TestBed.inject(DemoChatService);
+    const fixture = TestBed.createComponent(DemoChatComponent);
+    fixture.detectChanges();
+
+    await vi.waitFor(() => {
+      expect(createChatMock).toHaveBeenCalledTimes(1);
+    });
+
+    const host = fixture.nativeElement.querySelector('.tmg-chat-host') as HTMLElement;
+    const chatWindow = document.createElement('div');
+    chatWindow.className = 'chat-window';
+    chatWindow.style.display = 'none';
+
+    const toggle = document.createElement('div');
+    toggle.className = 'chat-window-toggle';
+    const toggleSpy = vi.fn();
+    toggle.addEventListener('click', toggleSpy);
+    host.append(chatWindow, toggle);
+
+    demoChat.open();
+
+    await vi.waitFor(() => {
+      expect(toggleSpy).toHaveBeenCalledTimes(1);
+    });
+
     fixture.destroy();
   });
 });

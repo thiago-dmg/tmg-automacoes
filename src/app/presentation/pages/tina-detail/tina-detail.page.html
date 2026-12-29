@@ -1,0 +1,59 @@
+<section aria-labelledby="tina-title">
+  <div class="section-sm section-first">
+    <div class="container">
+      <a class="back-link" routerLink="/projetos">← Voltar para Projetos</a>
+      <div class="detail-meta">
+        <span class="status-real">No ar</span>
+        <span class="detail-category">Atendimento e IA</span>
+      </div>
+      <h1 id="tina-title" class="section-title">Tina, assistente virtual para lojas</h1>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container tina-grid">
+      <div class="tina-visual">
+        <img
+          src="images/tina-ilustracao.jpg"
+          alt="Ilustração da Tina, assistente virtual para lojas"
+          width="360"
+          height="360"
+          decoding="async"
+        />
+      </div>
+
+      <div class="tina-content">
+        <dl class="tina-points">
+          <div class="tina-point">
+            <dt>Problema</dt>
+            <dd>donos de loja perdem tempo respondendo as mesmas dúvidas.</dd>
+          </div>
+          <div class="tina-point">
+            <dt>O que ela faz</dt>
+            <dd>
+              conversa em português simples, lembra o que a pessoa disse e só fala de automação e
+              loja virtual.
+            </dd>
+          </div>
+          <div class="tina-point">
+            <dt>Cuidados</dt>
+            <dd>não inventa preço, tem limite de uso por dia e avisa que é uma demonstração.</dd>
+          </div>
+          <div class="tina-point">
+            <dt>Como foi feito</dt>
+            <dd>n8n, uma IA de linguagem e um chat embutido no site.</dd>
+          </div>
+        </dl>
+
+        <div class="tina-actions">
+          <button type="button" class="btn btn-primary" (click)="openTinaChat()">
+            Conversar com a Tina
+          </button>
+          <a class="btn btn-secondary" routerLink="/contato">Quero algo parecido</a>
+        </div>
+
+        <p class="tina-disclaimer">Demonstração. Não digite dados reais.</p>
+      </div>
+    </div>
+  </div>
+</section>

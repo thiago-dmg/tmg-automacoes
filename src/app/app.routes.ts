@@ -30,6 +30,20 @@ export const routes: Routes = [
       import('./presentation/pages/projects/projects.page').then((m) => m.ProjectsPage),
   },
   {
+    path: 'projetos/tina',
+    title: 'Tina, assistente virtual para lojas — TMG Automações',
+    data: {
+      seo: {
+        title: 'Tina, assistente virtual para lojas — TMG Automações',
+        description:
+          'Conheça a Tina, assistente virtual de demonstração feita com n8n, IA de linguagem e chat embutido no site para lojas virtuais.',
+        path: '/projetos/tina',
+      } satisfies PageSeoMetadata,
+    },
+    loadComponent: () =>
+      import('./presentation/pages/tina-detail/tina-detail.page').then((m) => m.TinaDetailPage),
+  },
+  {
     path: 'projetos/deploy-assistant',
     title: 'Deploy Assistant — TMG Automações',
     data: {

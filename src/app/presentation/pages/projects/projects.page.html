@@ -1,0 +1,83 @@
+<section aria-labelledby="projetos-title">
+  <div class="section-sm section-first">
+    <div class="container">
+      <h1 id="projetos-title" class="section-title">Projetos</h1>
+      <p class="section-intro" style="margin-bottom: 0">
+        Aqui deixo claro o que já é <strong>projeto real</strong> e o que são
+        <strong>automações em construção</strong>.
+      </p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="filter-bar" role="group" aria-label="Filtrar projetos por tipo">
+        @for (option of filters; track option.value) {
+          <button
+            type="button"
+            class="filter-btn"
+            [attr.aria-pressed]="facade.activeFilter() === option.value"
+            (click)="facade.setFilter(option.value)"
+          >
+            {{ option.label }}
+          </button>
+        }
+      </div>
+
+      <p class="sr-only" aria-live="polite">
+        Exibindo {{ facade.filteredProjects().length }} projetos.
+      </p>
+
+      <div class="grid-2">
+        @for (project of facade.filteredProjects(); track project.slug) {
+          <article class="project-item">
+            <div class="project-meta">
+              <span [class]="project.status === 'real' ? 'status-real' : 'status-wip'">
+                {{ project.statusLabel }}
+              </span>
+              <span class="project-category">{{ project.categoryLabel }}</span>
+            </div>
+
+            <h3>{{ project.title }}</h3>
+
+            @if (project.subtitle) {
+              <div class="project-subname">{{ project.subtitle }}</div>
+            }
+
+            @if (project.highlights?.length) {
+              <ul class="project-highlights">
+                @for (item of project.highlights; track item.label) {
+                  <li>
+                    <strong>{{ item.label }}:</strong> {{ item.text }}
+                  </li>
+                }
+              </ul>
+            } @else {
+              <p>{{ project.summary }}</p>
+            }
+
+            <div class="project-cta">
+              @if (project.ctaAction === 'open-chat') {
+                <button type="button" class="btn btn-primary btn-sm" (click)="openTinaChat()">
+                  {{ project.ctaLabel }}
+                </button>
+                @if (project.disclaimer) {
+                  <p class="project-disclaimer">{{ project.disclaimer }}</p>
+                }
+                @if (project.secondaryLinkLabel) {
+                  <a class="project-detail-link" [routerLink]="project.detailRoute">
+                    {{ project.secondaryLinkLabel }}
+                  </a>
+                }
+              } @else {
+                <a class="btn btn-secondary btn-sm" [routerLink]="project.detailRoute">
+                  {{ project.ctaLabel }}
+                </a>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -7,7 +7,9 @@ import {
   inject,
   viewChild,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { environment } from '../../../../environments/environment';
+import { DemoChatService } from '../../../application/demo-chat.service';
 
 interface MountableChatApp {
   unmount(): void;
@@ -21,8 +23,10 @@ interface MountableChatApp {
 })
 export class DemoChatComponent {
   private readonly destroyRef = inject(DestroyRef);
+  private readonly demoChatService = inject(DemoChatService);
   private readonly chatHost = viewChild.required<ElementRef<HTMLElement>>('chatHost');
   private chatApp?: MountableChatApp;
+  private initPromise?: Promise<void>;
   private destroyed = false;
 
   private readonly onHostClick = (event: Event): void => {
@@ -51,6 +55,10 @@ export class DemoChatComponent {
       this.chatApp?.unmount();
     });
 
+    this.demoChatService.openRequests$.pipe(takeUntilDestroyed()).subscribe(() => {
+      void this.openChat();
+    });
+
     afterNextRender(() => {
       this.chatHost().nativeElement.addEventListener('click', this.onHostClick);
       window.addEventListener('error', this.onWindowError, true);
@@ -60,7 +68,7 @@ export class DemoChatComponent {
 
   private scheduleInit(): void {
     const start = () => {
-      void this.initChat();
+      void this.ensureInitialized();
     };
 
     if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
@@ -69,6 +77,34 @@ export class DemoChatComponent {
     }
 
     setTimeout(start, 0);
+  }
+
+  private async openChat(): Promise<void> {
+    if (typeof window === 'undefined') {
+      return;
+    }
+
+    await this.ensureInitialized();
+    if (this.destroyed) {
+      return;
+    }
+
+    const host = this.chatHost().nativeElement;
+    const chatWindow = host.querySelector<HTMLElement>('.chat-window');
+    const isClosed = !chatWindow || chatWindow.style.display === 'none';
+
+    if (isClosed) {
+      host.querySelector<HTMLElement>('.chat-window-toggle')?.click();
+    } else {
+      host.querySelector<HTMLTextAreaElement>('textarea')?.focus();
+    }
+  }
+
+  private ensureInitialized(): Promise<void> {
+    if (!this.initPromise) {
+      this.initPromise = this.initChat();
+    }
+    return this.initPromise;
   }
 
   private async initChat(): Promise<void> {
