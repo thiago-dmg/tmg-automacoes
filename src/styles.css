@@ -270,3 +270,169 @@ textarea {
     padding: 56px 0;
   }
 }
+
+/* @n8n/chat — tema TMG Automações */
+:root {
+  --chat--font-family: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --chat--color--primary: var(--navy);
+  --chat--color--primary-shade-50: #132d52;
+  --chat--color--primary--shade-100: #08172b;
+  --chat--color--secondary: var(--navy);
+  --chat--color-secondary-shade-50: #132d52;
+  --chat--color-white: var(--white);
+  --chat--color-light: var(--surface-soft);
+  --chat--color-light-shade-50: var(--line);
+  --chat--color-light-shade-100: #c9d2de;
+  --chat--color-medium: #c9d2de;
+  --chat--color-dark: var(--navy);
+  --chat--color-disabled: #94a3b8;
+  --chat--color-typing: var(--navy-soft);
+  --chat--border-radius: 12px;
+  --chat--window--width: 390px;
+  --chat--window--height: 560px;
+  --chat--window--bottom: 20px;
+  --chat--window--right: 20px;
+  --chat--window--z-index: 900;
+  --chat--window--border: 2px solid var(--navy);
+  --chat--window--border-radius: 12px;
+  --chat--window--margin-bottom: 12px;
+  --chat--header--background: var(--navy);
+  --chat--header--color: var(--white);
+  --chat--header--border-bottom: 3px solid var(--mark);
+  --chat--header--padding: 16px 18px;
+  --chat--heading--font-size: 1.25rem;
+  --chat--subtitle--font-size: 0.9rem;
+  --chat--subtitle--line-height: 1.4;
+  --chat--body--background: var(--surface-soft);
+  --chat--footer--background: var(--white);
+  --chat--footer--color: var(--navy);
+  --chat--footer--border-top: 1px solid var(--line);
+  --chat--message--font-size: 0.95rem;
+  --chat--message--padding: 12px 14px;
+  --chat--message--border-radius: 10px;
+  --chat--message--bot--background: var(--white);
+  --chat--message--bot--color: var(--navy);
+  --chat--message--bot--border: 1px solid var(--line);
+  --chat--message--user--background: var(--navy);
+  --chat--message--user--color: var(--white);
+  --chat--toggle--size: 52px;
+  --chat--toggle--width: auto;
+  --chat--toggle--height: 52px;
+  --chat--toggle--border-radius: 999px;
+  --chat--toggle--background: var(--navy);
+  --chat--toggle--hover--background: var(--mark);
+  --chat--toggle--active--background: var(--mark);
+  --chat--toggle--color: var(--white);
+  --chat--close--button--color-hover: var(--mark);
+  --chat--textarea--height: 44px;
+  --chat--input--font-size: 0.95rem;
+  --chat--input--background: var(--white);
+  --chat--input--text-color: var(--navy);
+  --chat--input--button--border-radius: 8px;
+  --chat--input--send--button--background: var(--navy);
+  --chat--input--send--button--color: var(--white);
+  --chat--input--send--button--background-hover: var(--mark);
+  --chat--input--send--button--color-hover: var(--navy);
+}
+
+.chat-window-wrapper .chat-header {
+  gap: 4px;
+}
+
+.chat-window-wrapper .chat-header h1 {
+  margin: 0;
+  color: var(--white);
+}
+
+.chat-window-wrapper .chat-header p {
+  margin: 0;
+  color: #dbe4ef;
+}
+
+.chat-window-wrapper .chat-close-button {
+  color: var(--white);
+}
+
+.chat-window-wrapper .chat-close-button:hover,
+.chat-window-wrapper .chat-close-button:focus-visible {
+  color: var(--mark);
+  background: transparent;
+  outline-color: var(--mark);
+}
+
+.chat-window-wrapper textarea:focus-visible {
+  background-color: var(--white);
+  color: var(--navy);
+  outline: 2px solid var(--navy);
+  outline-offset: -2px;
+}
+
+.chat-window-wrapper .chat-window-toggle {
+  padding: 0 20px;
+  gap: 10px;
+  border: 2px solid var(--navy);
+  box-shadow: 0 6px 20px rgba(11, 31, 58, 0.18);
+}
+
+.chat-window-wrapper .chat-window-toggle::after {
+  content: 'Conversar';
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.chat-window-wrapper .chat-window-toggle:hover,
+.chat-window-wrapper .chat-window-toggle:focus-visible {
+  color: var(--navy);
+}
+
+.chat-window-wrapper:has(.chat-window:not([style*='display: none'])) .chat-window-toggle {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+}
+
+.chat-window-wrapper:has(.chat-window:not([style*='display: none'])) .chat-window-toggle::after {
+  content: none;
+}
+
+.n8n-chat .chat-input-send-button {
+  width: auto;
+  min-width: 44px;
+  padding: 0 14px;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.n8n-chat .chat-input-send-button::after {
+  content: 'Enviar';
+}
+
+.n8n-chat .chat-input-send-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --chat--window--bottom: 14px;
+    --chat--window--right: 14px;
+  }
+
+  .chat-window-wrapper:has(.chat-window:not([style*='display: none'])) {
+    inset: 8px;
+    max-width: none;
+    max-height: none;
+  }
+
+  .chat-window-wrapper:has(.chat-window:not([style*='display: none'])) .chat-window {
+    width: 100%;
+    height: 100%;
+    margin-bottom: 0;
+  }
+
+  .chat-window-wrapper:has(.chat-window:not([style*='display: none'])) .chat-window-toggle {
+    display: none;
+  }
+}
