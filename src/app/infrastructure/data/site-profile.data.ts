@@ -14,6 +14,6 @@ export const SITE_PROFILE = {
    * 1. Salve a foto em public/images/thiago.jpg
    * 2. Atualize photoSrc abaixo para 'images/thiago.jpg'
    */
-  photoSrc: 'images/thiago.svg',
+  photoSrc: 'images/thiago.jpg',
   photoAlt: 'Thiago Diógenes',
 } as const;
