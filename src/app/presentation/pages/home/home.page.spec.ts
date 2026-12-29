@@ -10,10 +10,11 @@ describe('HomePage', () => {
     }).compileComponents();
   });
 
-  it('renderiza o título principal, a cena com 3 radios, a foto trocável e o link para recrutadores', () => {
+  it('renderiza o título principal, a cena com 3 radios e a seção Sobre mim voltada a clientes', () => {
     const fixture = TestBed.createComponent(HomePage);
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
+    const about = el.querySelector('#sobre-mim');
 
     expect(el.querySelector('h1')?.textContent?.trim()).toBe(
       'Você não precisa mais fazer isso na mão.',
@@ -22,8 +23,12 @@ describe('HomePage', () => {
     expect(el.querySelector<HTMLImageElement>('.h-photo img')?.getAttribute('src')).toBe(
       'images/thiago.jpg',
     );
-    expect(el.textContent).toContain('mais de 15 anos');
-    expect(el.textContent).not.toContain('Um projeto meu que já está em uso');
-    expect(el.textContent).toContain('Ver um projeto técnico em uso');
+    expect(about?.textContent).toContain('Trabalho com tecnologia há mais de 15 anos');
+    expect(about?.textContent).toContain('Contar o que me atrapalha');
+    expect(about?.textContent).toContain('Ver projetos');
+    expect(about?.textContent).toContain('LinkedIn');
+    expect(about?.textContent).not.toContain('Você é recrutador?');
+    expect(about?.textContent).not.toContain('Ver um projeto técnico em uso');
+    expect(about?.textContent).not.toContain('GitHub');
   });
 });
