@@ -20,8 +20,9 @@ describe('HomePage', () => {
     );
     expect(el.querySelectorAll('input[type="radio"][name="sc"]')).toHaveLength(3);
     expect(el.querySelector<HTMLImageElement>('.h-photo img')?.getAttribute('src')).toBe(
-      'images/thiago.svg',
+      'images/thiago.jpg',
     );
+    expect(el.textContent).toContain('mais de 15 anos');
     expect(el.textContent).not.toContain('Um projeto meu que já está em uso');
     expect(el.textContent).toContain('Ver um projeto técnico em uso');
   });
