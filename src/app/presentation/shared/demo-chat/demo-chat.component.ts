@@ -69,8 +69,8 @@ export class DemoChatComponent {
       ],
       i18n: {
         en: {
-          title: 'Assistente TMG',
-          subtitle: 'Demonstração com IA',
+          title: 'Tina',
+          subtitle: 'Assistente virtual',
           footer: '',
           getStarted: 'Conversar',
           inputPlaceholder: 'Escreva sua mensagem...',
