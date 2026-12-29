@@ -5,6 +5,7 @@ import { filter, map, startWith, tap } from 'rxjs';
 import { PageSeoMetadata, SeoService } from './application/seo.service';
 import { SiteFooterComponent } from './presentation/layout/site-footer/site-footer.component';
 import { SiteHeaderComponent } from './presentation/layout/site-header/site-header.component';
+import { DemoChatComponent } from './presentation/shared/demo-chat/demo-chat.component';
 
 interface RouteVisualState {
   readonly isHome: boolean;
@@ -13,7 +14,7 @@ interface RouteVisualState {
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, SiteHeaderComponent, SiteFooterComponent],
+  imports: [RouterOutlet, SiteHeaderComponent, SiteFooterComponent, DemoChatComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './app.html',
   styleUrl: './app.css',
