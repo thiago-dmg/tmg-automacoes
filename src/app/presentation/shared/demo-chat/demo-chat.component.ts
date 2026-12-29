@@ -25,13 +25,35 @@ export class DemoChatComponent {
   private chatApp?: MountableChatApp;
   private destroyed = false;
 
+  private readonly onHostClick = (event: Event): void => {
+    const target = event.target as Element | null;
+    if (!target?.closest('.chat-close-button')) {
+      return;
+    }
+
+    this.chatHost().nativeElement.querySelector<HTMLElement>('.chat-window-toggle')?.click();
+  };
+
+  private readonly onWindowError = (event: ErrorEvent): void => {
+    if (event.message?.includes('ResizeObserver loop')) {
+      event.stopImmediatePropagation();
+      event.preventDefault();
+    }
+  };
+
   constructor() {
     this.destroyRef.onDestroy(() => {
       this.destroyed = true;
+      this.chatHost().nativeElement.removeEventListener('click', this.onHostClick);
+      if (typeof window !== 'undefined') {
+        window.removeEventListener('error', this.onWindowError, true);
+      }
       this.chatApp?.unmount();
     });
 
     afterNextRender(() => {
+      this.chatHost().nativeElement.addEventListener('click', this.onHostClick);
+      window.addEventListener('error', this.onWindowError, true);
       this.scheduleInit();
     });
   }

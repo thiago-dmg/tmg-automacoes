@@ -52,4 +52,52 @@ describe('DemoChatComponent', () => {
     fixture.destroy();
     expect(unmountMock).toHaveBeenCalledTimes(1);
   });
+
+  it('fecha a janela ao clicar no botão X acionando o toggle interno do @n8n/chat', async () => {
+    const fixture = TestBed.createComponent(DemoChatComponent);
+    fixture.detectChanges();
+
+    await vi.waitFor(() => {
+      expect(createChatMock).toHaveBeenCalledTimes(1);
+    });
+
+    const host = fixture.nativeElement.querySelector('.tmg-chat-host') as HTMLElement;
+    const toggle = document.createElement('div');
+    toggle.className = 'chat-window-toggle';
+    const toggleSpy = vi.fn();
+    toggle.addEventListener('click', toggleSpy);
+
+    const closeBtn = document.createElement('button');
+    closeBtn.className = 'chat-close-button';
+    host.append(toggle, closeBtn);
+
+    closeBtn.click();
+    expect(toggleSpy).toHaveBeenCalledTimes(1);
+
+    fixture.destroy();
+  });
+
+  it('ignora o aviso inofensivo de ResizeObserver loop disparado pelo widget', async () => {
+    const fixture = TestBed.createComponent(DemoChatComponent);
+    fixture.detectChanges();
+
+    await vi.waitFor(() => {
+      expect(createChatMock).toHaveBeenCalledTimes(1);
+    });
+
+    const bubbleListener = vi.fn();
+    window.addEventListener('error', bubbleListener);
+
+    window.dispatchEvent(
+      new ErrorEvent('error', {
+        message: 'ResizeObserver loop completed with undelivered notifications.',
+        cancelable: true,
+      }),
+    );
+
+    expect(bubbleListener).not.toHaveBeenCalled();
+
+    window.removeEventListener('error', bubbleListener);
+    fixture.destroy();
+  });
 });
