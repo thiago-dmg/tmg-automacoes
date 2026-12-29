@@ -2,17 +2,37 @@ import { Project } from '../../domain/models/project.model';
 
 export const PROJECTS_DATA: readonly Project[] = [
   {
-    slug: 'chatbot-atendimento-ia',
-    title: 'Chatbot de atendimento com IA',
-    subtitle: 'Atendimento e triagem',
-    summary:
-      'Responde dúvidas iniciais, separa mensagens por assunto e organiza o contexto para o atendimento humano.',
-    status: 'em-construcao',
-    statusLabel: 'Em construção',
+    slug: 'tina',
+    title: 'Tina, assistente virtual para lojas',
+    subtitle: '',
+    summary: '',
+    highlights: [
+      {
+        label: 'Problema',
+        text: 'donos de loja perdem tempo respondendo as mesmas dúvidas.',
+      },
+      {
+        label: 'O que ela faz',
+        text: 'conversa em português simples, lembra o que a pessoa disse e só fala de automação e loja virtual.',
+      },
+      {
+        label: 'Cuidados',
+        text: 'não inventa preço, tem limite de uso por dia e avisa que é uma demonstração.',
+      },
+      {
+        label: 'Como foi feito',
+        text: 'n8n, uma IA de linguagem e um chat embutido no site.',
+      },
+    ],
+    status: 'real',
+    statusLabel: 'No ar',
     categoryLabel: 'Atendimento e IA',
     categories: ['atendimento-ia'],
-    detailRoute: '/contato',
-    ctaLabel: 'Quero algo parecido',
+    detailRoute: '/projetos/tina',
+    ctaLabel: 'Conversar com a Tina',
+    ctaAction: 'open-chat',
+    secondaryLinkLabel: 'Ver página do projeto',
+    disclaimer: 'Demonstração. Não digite dados reais.',
   },
   {
     slug: 'pedido-planilha-aviso',
