@@ -43,8 +43,8 @@ describe('DemoChatComponent', () => {
       'Isto é uma demonstração: não digite dados pessoais. Qual é a sua loja?',
     ]);
     expect((options?.['i18n'] as Record<string, Record<string, string>>)['en']).toMatchObject({
-      title: 'Assistente TMG',
-      subtitle: 'Demonstração com IA',
+      title: 'Tina',
+      subtitle: 'Assistente virtual',
       getStarted: 'Conversar',
       inputPlaceholder: 'Escreva sua mensagem...',
     });

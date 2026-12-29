@@ -336,7 +336,23 @@ textarea {
 }
 
 .chat-window-wrapper .chat-header {
-  gap: 4px;
+  position: relative;
+  padding-left: 70px;
+  min-height: 74px;
+  gap: 2px;
+}
+
+.chat-window-wrapper .chat-header::before {
+  content: '';
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--mark) url('/images/tina-avatar.jpg') center / cover no-repeat;
+  border: 2px solid var(--mark);
 }
 
 .chat-window-wrapper .chat-header h1 {
@@ -367,11 +383,44 @@ textarea {
   outline-offset: -2px;
 }
 
+.chat-window-wrapper .chat-message.chat-message-from-bot {
+  margin-left: 36px;
+  max-width: calc(100% - 36px);
+  overflow: visible;
+}
+
+.chat-window-wrapper .chat-message.chat-message-from-bot::before {
+  content: '';
+  position: absolute;
+  left: -36px;
+  bottom: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--mark) url('/images/tina-avatar.jpg') center / cover no-repeat;
+  border: 1.5px solid var(--navy);
+}
+
 .chat-window-wrapper .chat-window-toggle {
-  padding: 0 20px;
+  padding: 0 18px 0 8px;
   gap: 10px;
   border: 2px solid var(--navy);
   box-shadow: 0 6px 20px rgba(11, 31, 58, 0.18);
+}
+
+.chat-window-wrapper:not(:has(.chat-window:not([style*='display: none']))) .chat-window-toggle svg {
+  display: none;
+}
+
+.chat-window-wrapper:not(:has(.chat-window:not([style*='display: none'])))
+  .chat-window-toggle::before {
+  content: '';
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--mark) url('/images/tina-avatar.jpg') center / cover no-repeat;
+  border: 2px solid var(--mark);
 }
 
 .chat-window-wrapper .chat-window-toggle::after {
@@ -392,6 +441,7 @@ textarea {
   padding: 0;
 }
 
+.chat-window-wrapper:has(.chat-window:not([style*='display: none'])) .chat-window-toggle::before,
 .chat-window-wrapper:has(.chat-window:not([style*='display: none'])) .chat-window-toggle::after {
   content: none;
 }
