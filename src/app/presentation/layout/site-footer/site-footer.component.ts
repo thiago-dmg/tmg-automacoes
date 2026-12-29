@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { SITE_PROFILE } from '../../../infrastructure/data/site-profile.data';
 
 @Component({
   selector: 'app-site-footer',
@@ -28,14 +29,21 @@ import { RouterLink } from '@angular/router';
     .footer-links {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 18px;
       font-weight: 600;
       color: var(--white);
     }
 
-    .footer-links a:hover {
+    .footer-links a:hover,
+    .footer-links a:focus-visible {
       background: var(--mark);
       color: var(--navy);
+    }
+
+    .footer-subtle {
+      color: #c9d3e0;
+      font-weight: 500;
     }
   `,
   template: `
@@ -49,9 +57,19 @@ import { RouterLink } from '@angular/router';
           <a routerLink="/" fragment="sobre-mim">Sobre mim</a>
           <a routerLink="/contato">Contato</a>
           <a routerLink="/privacidade">Privacidade</a>
+          <a
+            class="footer-subtle"
+            [href]="profile.githubUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
         </div>
       </div>
     </footer>
   `,
 })
-export class SiteFooterComponent {}
+export class SiteFooterComponent {
+  readonly profile = SITE_PROFILE;
+}
