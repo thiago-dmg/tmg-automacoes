@@ -1,0 +1,219 @@
+<section aria-labelledby="sales-dashboard-title">
+  <div class="section-sm section-first">
+    <div class="container">
+      <a class="back-link" routerLink="/projetos">← Voltar para Projetos</a>
+      <div class="detail-meta">
+        <span class="status-real">No ar</span>
+        <span class="detail-category">Relatórios e IA</span>
+      </div>
+      <h1 id="sales-dashboard-title" class="section-title">Painel de vendas com resumo por IA</h1>
+      <p class="section-intro">
+        Demonstração de uma loja fictícia de roupas e acessórios. Todas as contas são feitas por nós
+        prontos no n8n e a IA só recebe os números prontos para escrever o resumo da semana.
+      </p>
+
+      <div class="demo-notice" role="note">
+        Demonstração com dados fictícios. Nada aqui é de uma loja real.
+      </div>
+
+      <div class="trigger-bar">
+        <button
+          type="button"
+          class="btn btn-primary"
+          [disabled]="loading()"
+          (click)="generateSummary()"
+        >
+          {{ loading() ? 'Gerando resumo...' : 'Gerar resumo da semana' }}
+        </button>
+        <a class="btn btn-secondary" routerLink="/contato">Quero um painel para minha loja</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      @if (loading()) {
+        <div class="loading-box" role="status" aria-live="polite">
+          <p class="loading-title">A IA está lendo as vendas...</p>
+          <div class="skeleton-kpis" aria-hidden="true">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+          </div>
+          <div class="skeleton-summary" aria-hidden="true"></div>
+        </div>
+      } @else if (limitMessage(); as limitMsg) {
+        <div class="feedback-box feedback-limit" role="status" aria-live="polite">
+          <strong>Limite diário da demonstração atingido</strong>
+          <p>{{ limitMsg }}</p>
+        </div>
+      } @else if (errorMessage(); as errMsg) {
+        <div class="feedback-box feedback-error" role="alert">
+          <strong>Algo deu errado ao gerar o resumo</strong>
+          <p>{{ errMsg }}</p>
+          <button type="button" class="btn btn-secondary btn-sm" (click)="generateSummary()">
+            Tentar novamente
+          </button>
+        </div>
+      } @else if (data(); as report) {
+        <div class="dashboard-content">
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <span class="kpi-label">Faturamento (7 dias)</span>
+              <strong class="kpi-value">{{
+                formatCurrency(report.indicadores.faturamento)
+              }}</strong>
+            </article>
+
+            <article class="kpi-card">
+              <span class="kpi-label">Pedidos</span>
+              <strong class="kpi-value">{{ report.indicadores.pedidos }}</strong>
+            </article>
+
+            <article class="kpi-card">
+              <span class="kpi-label">Ticket médio</span>
+              <strong class="kpi-value">{{
+                formatCurrency(report.indicadores.ticketMedio)
+              }}</strong>
+            </article>
+
+            <article class="kpi-card">
+              <span class="kpi-label">Variação vs. semana anterior</span>
+              <strong
+                class="kpi-value kpi-variation"
+                [class.variation-up]="report.indicadores.variacaoPercentual >= 0"
+                [class.variation-down]="report.indicadores.variacaoPercentual < 0"
+              >
+                {{ formatVariation(report.indicadores.variacaoPercentual) }}
+              </strong>
+            </article>
+          </div>
+
+          <section class="ai-summary-card" aria-labelledby="ai-summary-heading">
+            <div class="ai-summary-head">
+              <h2 id="ai-summary-heading">Resumo da semana por IA</h2>
+              <span class="ai-badge">Números calculados no n8n</span>
+            </div>
+            <p class="ai-summary-text">{{ report.resumo }}</p>
+          </section>
+
+          <div class="bars-grid">
+            <section class="panel-card" aria-labelledby="by-channel-heading">
+              <h2 id="by-channel-heading">Faturamento por canal</h2>
+              <ul class="bar-list">
+                @for (item of report.porCanal; track item.canal) {
+                  <li class="bar-item">
+                    <div class="bar-row">
+                      <span class="bar-name">{{ item.canal }}</span>
+                      <span class="bar-metric">
+                        {{ formatCurrency(item.faturamento) }} · {{ item.pedidos }} ped.
+                      </span>
+                    </div>
+                    <div class="bar-track" aria-hidden="true">
+                      <div
+                        class="bar-fill"
+                        [style.width.%]="barWidth(item.faturamento, maxChannelRevenue())"
+                      ></div>
+                    </div>
+                  </li>
+                }
+              </ul>
+            </section>
+
+            <section class="panel-card" aria-labelledby="by-category-heading">
+              <h2 id="by-category-heading">Faturamento por categoria</h2>
+              <ul class="bar-list">
+                @for (item of report.porCategoria; track item.categoria) {
+                  <li class="bar-item">
+                    <div class="bar-row">
+                      <span class="bar-name">{{ item.categoria }}</span>
+                      <span class="bar-metric">
+                        {{ formatCurrency(item.faturamento) }} · {{ item.pedidos }} ped.
+                      </span>
+                    </div>
+                    <div class="bar-track" aria-hidden="true">
+                      <div
+                        class="bar-fill bar-fill-accent"
+                        [style.width.%]="barWidth(item.faturamento, maxCategoryRevenue())"
+                      ></div>
+                    </div>
+                  </li>
+                }
+              </ul>
+            </section>
+          </div>
+
+          <section class="panel-card" aria-labelledby="recent-orders-heading">
+            <h2 id="recent-orders-heading">Últimos 5 pedidos</h2>
+            <div class="table-wrap">
+              <table class="orders-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Pedido</th>
+                    <th scope="col">Data</th>
+                    <th scope="col">Canal</th>
+                    <th scope="col">Categoria</th>
+                    <th scope="col">Cliente</th>
+                    <th scope="col" class="num-col">Valor</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (order of report.ultimosPedidos; track order.pedido) {
+                    <tr>
+                      <td class="mono">{{ order.pedido }}</td>
+                      <td>{{ formatDate(order.data) }}</td>
+                      <td>{{ order.canal }}</td>
+                      <td>{{ order.categoria }}</td>
+                      <td>{{ order.cliente }}</td>
+                      <td class="num-col">
+                        <strong>{{ formatCurrency(order.valor) }}</strong>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      } @else {
+        <div class="empty-state">
+          <div class="empty-grid">
+            <div>
+              <h2>Como funciona esta demonstração</h2>
+              <p>
+                Clique em <strong>Gerar resumo da semana</strong> acima para disparar o fluxo real
+                no n8n: ele lê os pedidos fictícios da tabela, calcula faturamento, ticket médio,
+                variação semanal, canais e categorias com nós prontos e envia somente os números
+                calculados para a IA redigir o resumo.
+              </p>
+            </div>
+            <dl class="info-points">
+              <div class="info-point">
+                <dt>Problema</dt>
+                <dd>
+                  fechar a semana somando planilhas e canais manualmente toma tempo e dificulta
+                  enxergar o que subiu ou caiu.
+                </dd>
+              </div>
+              <div class="info-point">
+                <dt>Regra de ouro</dt>
+                <dd>
+                  nenhuma conta é feita pela IA — o n8n calcula tudo antes e a IA só escreve o
+                  resumo curto em português simples.
+                </dd>
+              </div>
+              <div class="info-point">
+                <dt>Cuidados</dt>
+                <dd>
+                  limite diário de uso na demonstração e resposta garantida com os números mesmo se
+                  a IA estiver indisponível.
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

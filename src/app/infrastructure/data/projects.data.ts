@@ -68,15 +68,33 @@ export const PROJECTS_DATA: readonly Project[] = [
   {
     slug: 'painel-vendas-resumo-ia',
     title: 'Painel de vendas com resumo por IA',
-    subtitle: 'Relatórios e acompanhamento',
-    summary:
-      'Reúne dados de planilhas e sistemas em um painel claro e gera um resumo periódico pronto para conferência.',
-    status: 'em-construcao',
-    statusLabel: 'Em construção',
+    subtitle: '',
+    summary: '',
+    highlights: [
+      {
+        label: 'Problema',
+        text: 'fechar a semana somando planilhas e canais manualmente toma tempo e dificulta enxergar o que subiu ou caiu.',
+      },
+      {
+        label: 'O que faz',
+        text: 'calcula faturamento, pedidos, ticket médio, variação semanal, canais e categorias no n8n e gera um resumo curto por IA.',
+      },
+      {
+        label: 'Cuidados',
+        text: 'a IA nunca faz contas nem inventa números; tem limite diário de uso e entrega os indicadores mesmo se a IA falhar.',
+      },
+      {
+        label: 'Como foi feito',
+        text: 'n8n (Data table + Summarize), DeepSeek e painel leve em Angular com barras em CSS.',
+      },
+    ],
+    status: 'real',
+    statusLabel: 'No ar',
     categoryLabel: 'Relatórios e IA',
     categories: ['atendimento-ia', 'operacoes'],
-    detailRoute: '/contato',
-    ctaLabel: 'Quero algo parecido',
+    detailRoute: '/projetos/painel-vendas-resumo-ia',
+    ctaLabel: 'Abrir painel ao vivo',
+    disclaimer: 'Demonstração com dados fictícios. Nada aqui é de uma loja real.',
   },
   {
     slug: 'deploy-assistant',
