@@ -1,0 +1,169 @@
+<section aria-labelledby="order-demo-title">
+  <div class="section-sm section-first">
+    <div class="container">
+      <a class="back-link" routerLink="/projetos">← Voltar para Projetos</a>
+      <div class="detail-meta">
+        <span class="status-real">No ar</span>
+        <span class="detail-category">Operações e pedidos</span>
+      </div>
+      <h1 id="order-demo-title" class="section-title">Pedido que vira planilha e aviso</h1>
+      <p class="section-intro" style="margin-bottom: 0">
+        Quando entra uma venda na loja, a linha aparece sozinha na planilha da operação e a equipe
+        recebe um aviso na hora — sem copiar e colar e sem duplicar pedidos.
+      </p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container demo-layout">
+      <div class="demo-box">
+        <h2 class="demo-box-title">Testar o fluxo ao vivo</h2>
+        <p class="demo-box-intro">
+          Escolha um pedido fictício abaixo. Ao clicar no botão, seu navegador envia o pedido de
+          verdade para o meu fluxo no n8n, que grava no Google Sheets e dispara o aviso por e-mail.
+        </p>
+
+        <div class="preset-list" role="group" aria-label="Escolher pedido fictício">
+          @for (preset of presets; track preset.id) {
+            <button
+              type="button"
+              class="preset-btn"
+              [attr.aria-pressed]="selectedPresetId() === preset.id"
+              (click)="selectPreset(preset.id)"
+            >
+              {{ preset.label }}
+            </button>
+          }
+        </div>
+
+        <div class="order-preview">
+          <div class="order-preview-head">
+            <span class="order-code">{{ currentPayload().order_id }}</span>
+            <button type="button" class="code-refresh" (click)="generateNewCode()">
+              Gerar novo nº
+            </button>
+          </div>
+
+          <dl class="order-fields">
+            <div>
+              <dt>Cliente</dt>
+              <dd>{{ currentPayload().customer_name }}</dd>
+            </div>
+            <div>
+              <dt>Produto</dt>
+              <dd>{{ currentPayload().product }} ({{ currentPayload().quantity }}x)</dd>
+            </div>
+            <div>
+              <dt>Categoria</dt>
+              <dd>{{ currentPayload().category }}</dd>
+            </div>
+            <div>
+              <dt>Canal</dt>
+              <dd>{{ currentPayload().channel }}</dd>
+            </div>
+            <div>
+              <dt>Valor total</dt>
+              <dd>R$ {{ currentPayload().total_value }},00</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="demo-actions">
+          <button
+            type="button"
+            class="btn btn-primary"
+            [disabled]="sending()"
+            (click)="sendOrder()"
+          >
+            @if (sending()) {
+              Enviando para o n8n...
+            } @else if (lastSentOrderId() === currentPayload().order_id) {
+              Reenviar mesmo pedido (testar duplicidade)
+            } @else {
+              Simular pedido agora
+            }
+          </button>
+        </div>
+
+        <p class="demo-disclaimer">Demonstração com pedidos fictícios. Não digite dados reais.</p>
+
+        @if (result(); as res) {
+          <div
+            class="result-box"
+            [class.result-registered]="res.status === 'registrado'"
+            [class.result-duplicate]="res.status === 'duplicado'"
+            [class.result-invalid]="res.status === 'invalido'"
+            role="status"
+            aria-live="polite"
+          >
+            @if (res.status === 'registrado') {
+              <strong>Pedido {{ res.order_id ?? currentPayload().order_id }} registrado!</strong>
+              <p>{{ res.message }}</p>
+              <ol class="result-steps">
+                <li>Dados validados na entrada do webhook</li>
+                <li>Linha gravada no Google Sheets ({{ res.created_at ?? 'agora' }})</li>
+                <li>Aviso automático enviado por e-mail</li>
+              </ol>
+              <p class="result-tip">
+                Dica: clique no botão acima de novo com este mesmo número para ver a proteção contra
+                duplicidade (idempotência) em ação.
+              </p>
+            } @else if (res.status === 'duplicado') {
+              <strong>Duplicidade bloqueada (idempotência)</strong>
+              <p>{{ res.message }}</p>
+              <p class="result-tip">
+                O n8n encontrou o {{ res.order_id ?? currentPayload().order_id }} na planilha antes
+                de gravar e interrompeu o fluxo sem duplicar linha nem e-mail.
+              </p>
+            } @else {
+              <strong>Pedido recusado na validação</strong>
+              <p>{{ res.message }}</p>
+            }
+          </div>
+        }
+
+        @if (errorMessage(); as err) {
+          <div class="result-box result-invalid" role="alert">
+            <strong>Não foi possível concluir o teste</strong>
+            <p>{{ err }}</p>
+          </div>
+        }
+      </div>
+
+      <div class="detail-info">
+        <dl class="info-points">
+          <div class="info-point">
+            <dt>Problema</dt>
+            <dd>
+              copiar cada pedido da loja para a planilha toma tempo e gera erro de digitação ou
+              envio duplicado.
+            </dd>
+          </div>
+          <div class="info-point">
+            <dt>O que faz</dt>
+            <dd>
+              recebe o pedido, valida os dados, registra a linha no Google Sheets e envia aviso por
+              e-mail na hora.
+            </dd>
+          </div>
+          <div class="info-point">
+            <dt>Cuidados</dt>
+            <dd>
+              bloqueia pedidos duplicados pelo número (idempotência) e recusa envios incompletos.
+            </dd>
+          </div>
+          <div class="info-point">
+            <dt>Como foi feito</dt>
+            <dd>n8n, Google Sheets e envio automático de e-mail, sem precisar de IA.</dd>
+          </div>
+        </dl>
+
+        <div class="detail-cta">
+          <a class="btn btn-secondary" routerLink="/contato">
+            Quero automatizar os pedidos da minha loja
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

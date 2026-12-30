@@ -40,6 +40,11 @@ describe('ProjectsPage', () => {
     openChatBtn?.click();
     expect(openSpy).toHaveBeenCalledTimes(1);
 
+    const orderCard = cards[1];
+    expect(orderCard.querySelector('.status-real')?.textContent?.trim()).toBe('No ar');
+    expect(orderCard.textContent).toContain('Testar simulação ao vivo');
+    expect(orderCard.textContent).toContain('Demonstração com pedidos fictícios.');
+
     const buttons = Array.from(el.querySelectorAll<HTMLButtonElement>('button.filter-btn'));
     const techBtn = buttons.find((b) => b.textContent?.includes('Times de tecnologia'));
     techBtn?.click();
