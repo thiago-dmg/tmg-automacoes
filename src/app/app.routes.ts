@@ -44,6 +44,22 @@ export const routes: Routes = [
       import('./presentation/pages/tina-detail/tina-detail.page').then((m) => m.TinaDetailPage),
   },
   {
+    path: 'projetos/pedido-planilha-aviso',
+    title: 'Pedido que vira planilha e aviso — TMG Automações',
+    data: {
+      seo: {
+        title: 'Pedido que vira planilha e aviso — TMG Automações',
+        description:
+          'Teste ao vivo a automação que recebe um pedido, evita duplicidade (idempotência), grava no Google Sheets e envia aviso automático por e-mail.',
+        path: '/projetos/pedido-planilha-aviso',
+      } satisfies PageSeoMetadata,
+    },
+    loadComponent: () =>
+      import('./presentation/pages/order-demo-detail/order-demo-detail.page').then(
+        (m) => m.OrderDemoDetailPage,
+      ),
+  },
+  {
     path: 'projetos/deploy-assistant',
     title: 'Deploy Assistant — TMG Automações',
     data: {

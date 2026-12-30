@@ -70,9 +70,17 @@
                   </a>
                 }
               } @else {
-                <a class="btn btn-secondary btn-sm" [routerLink]="project.detailRoute">
+                <a
+                  class="btn btn-sm"
+                  [class.btn-primary]="project.statusLabel === 'No ar'"
+                  [class.btn-secondary]="project.statusLabel !== 'No ar'"
+                  [routerLink]="project.detailRoute"
+                >
                   {{ project.ctaLabel }}
                 </a>
+                @if (project.disclaimer) {
+                  <p class="project-disclaimer">{{ project.disclaimer }}</p>
+                }
               }
             </div>
           </article>

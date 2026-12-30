@@ -37,15 +37,33 @@ export const PROJECTS_DATA: readonly Project[] = [
   {
     slug: 'pedido-planilha-aviso',
     title: 'Pedido que vira planilha e aviso',
-    subtitle: 'Operação sem digitação manual',
-    summary:
-      'Registra novos pedidos automaticamente na planilha e envia aviso para a equipe acompanhar no momento em que chegam.',
-    status: 'em-construcao',
-    statusLabel: 'Em construção',
+    subtitle: '',
+    summary: '',
+    highlights: [
+      {
+        label: 'Problema',
+        text: 'copiar cada pedido da loja para a planilha toma tempo e gera erro de digitação ou envio duplicado.',
+      },
+      {
+        label: 'O que faz',
+        text: 'recebe o pedido, valida os dados, registra a linha no Google Sheets e envia aviso por e-mail na hora.',
+      },
+      {
+        label: 'Cuidados',
+        text: 'bloqueia pedidos duplicados pelo número (idempotência) e recusa envios incompletos.',
+      },
+      {
+        label: 'Como foi feito',
+        text: 'n8n, Google Sheets e envio automático de e-mail, sem precisar de IA.',
+      },
+    ],
+    status: 'real',
+    statusLabel: 'No ar',
     categoryLabel: 'Operações e pedidos',
     categories: ['operacoes'],
-    detailRoute: '/contato',
-    ctaLabel: 'Quero algo parecido',
+    detailRoute: '/projetos/pedido-planilha-aviso',
+    ctaLabel: 'Testar simulação ao vivo',
+    disclaimer: 'Demonstração com pedidos fictícios. Não digite dados reais.',
   },
   {
     slug: 'painel-vendas-resumo-ia',
