@@ -60,6 +60,22 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'projetos/painel-vendas-resumo-ia',
+    title: 'Painel de vendas com resumo por IA — TMG Automações',
+    data: {
+      seo: {
+        title: 'Painel de vendas com resumo por IA — TMG Automações',
+        description:
+          'Demonstração interativa de painel semanal de vendas calculado no n8n com resumo executivo gerado por IA sobre dados fictícios.',
+        path: '/projetos/painel-vendas-resumo-ia',
+      } satisfies PageSeoMetadata,
+    },
+    loadComponent: () =>
+      import('./presentation/pages/sales-dashboard-detail/sales-dashboard-detail.page').then(
+        (m) => m.SalesDashboardDetailPage,
+      ),
+  },
+  {
     path: 'projetos/deploy-assistant',
     title: 'Deploy Assistant — TMG Automações',
     data: {

@@ -21,6 +21,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://tmgautomacoes.com.br/projetos/painel-vendas-resumo-ia</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://tmgautomacoes.com.br/projetos/deploy-assistant</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

@@ -45,6 +45,13 @@ describe('ProjectsPage', () => {
     expect(orderCard.textContent).toContain('Testar simulação ao vivo');
     expect(orderCard.textContent).toContain('Demonstração com pedidos fictícios.');
 
+    const dashboardCard = cards[2];
+    expect(dashboardCard.querySelector('.status-real')?.textContent?.trim()).toBe('No ar');
+    expect(dashboardCard.textContent).toContain('Abrir painel ao vivo');
+    expect(dashboardCard.textContent).toContain(
+      'Demonstração com dados fictícios. Nada aqui é de uma loja real.',
+    );
+
     const buttons = Array.from(el.querySelectorAll<HTMLButtonElement>('button.filter-btn'));
     const techBtn = buttons.find((b) => b.textContent?.includes('Times de tecnologia'));
     techBtn?.click();
